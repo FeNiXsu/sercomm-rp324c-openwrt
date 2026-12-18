@@ -2,7 +2,7 @@
 
 [English](install.md) · [Hardware y foto de UART](hardware.es.md)
 
-Usa estas imágenes solo en un RP324-C confirmado. Gemelo 2 se instaló desde el firmware de fábrica con el bootloader original y sus variables existentes. El arranque en RAM usa la opción **1** de U-Boot. La escritura permanente ocurre después, en OpenWrt mediante sysupgrade.
+Usa estas imágenes solo en un RP324-C confirmado. Gemelo 2 se instaló desde el firmware de fábrica con el bootloader original y sus variables existentes. El registro de fábrica muestra U-Boot 1.1.3 (18 de mayo de 2020) e identifica la opción **1** como carga por TFTP a SDRAM. La escritura permanente ocurre después, en OpenWrt mediante sysupgrade. El procedimiento se probó con imágenes anteriores. La initramfs definitiva sigue pendiente de prueba física de arranque TFTP.
 
 ## Respalda primero la NAND OEM
 
@@ -19,12 +19,12 @@ Registra el comando, el modo ECC, el tratamiento de bloques defectuosos y el for
 ## Serie y TFTP
 
 1. Desenchufa el equipo antes de abrirlo. Usa un adaptador UART de lógica de 3,3 V, conecta GND y cruza TX del adaptador con RX de la placa, y RX con TX. Deja sin conectar el contacto de 3 V. Mantén cerrada y aislada la zona de tensión de red al energizar el equipo. Si no puedes disponer de acceso seguro, encarga la conexión a un técnico cualificado. Configura **57600 baudios, 8N1, sin control de flujo**.
-2. Conecta el PC y el RP324-C mediante Ethernet en un enlace aislado. Verifica SHA‑256 y deja **initramfs-kernel.bin de Standard** en el directorio del servidor TFTP. Ajusta la dirección del PC según el valor que solicite o muestre la opción de U-Boot. Usa el nombre de fichero que pida el menú. No hace falta cambiar el entorno de forma permanente.
+2. Conecta el PC y el RP324-C mediante Ethernet en un enlace aislado. Verifica SHA‑256 y deja **initramfs-kernel.bin** en el directorio del servidor TFTP. Ajusta la dirección del PC según el valor que solicite o muestre la opción de U-Boot. Usa el nombre de fichero que pida el menú. No hace falta cambiar el entorno de forma permanente.
 3. Selecciona la opción **1** de U-Boot para cargar a RAM mediante TFTP. Comprueba la transferencia y el arranque del kernel de OpenWrt por serie. Si el menú difiere, detente e identifica el bootloader y la revisión de placa. Conserva la flash del bootloader y sus variables.
 
 ## Primera instalación permanente
 
-Con OpenWrt en RAM, copia **squashfs-sysupgrade.bin** de la variante elegida y verificada a `/tmp/rp324c-sysupgrade.bin`. Comprueba el hash después de transferirlo. Verifica que la salida de placa indique `board_name` igual a `sercomm,rp324c`. Empieza con ajustes limpios. Usa alimentación estable durante la escritura en NAND.
+Con OpenWrt en RAM, copia la imagen **squashfs-sysupgrade.bin** verificada a `/tmp/rp324c-sysupgrade.bin`. Comprueba el hash después de transferirlo. Verifica que la salida de placa indique `board_name` igual a `sercomm,rp324c`. Empieza con ajustes limpios. Usa alimentación estable durante la escritura en NAND.
 
 ```sh
 ubus call system board
@@ -46,4 +46,4 @@ sysupgrade -T /tmp/rp324c-sysupgrade.bin
 sysupgrade /tmp/rp324c-sysupgrade.bin
 ```
 
-El ejemplo SSH conserva los ajustes. El respaldo puede contener credenciales. Al conservar ajustes, una entrada existente en `/etc/config/system` puede mantener el trigger anterior del LED Wi-Fi. Si hace falta, configura esa entrada en LuCI como `netdev`, dispositivo `phy1-ap0`, modo `link`. Conserva la initramfs Standard validada para recuperación mediante UART/TFTP.
+El ejemplo SSH conserva los ajustes. El respaldo puede contener credenciales. Al conservar ajustes, una entrada existente en `/etc/config/system` puede mantener el trigger anterior del LED Wi-Fi. Si hace falta, configura esa entrada en LuCI como `netdev`, dispositivo `phy1-ap0`, modo `link`. Conserva en privado una imagen de recuperación ya validada hasta probar físicamente la initramfs definitiva mediante UART/TFTP.

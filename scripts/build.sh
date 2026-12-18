@@ -2,16 +2,15 @@
 # SPDX-License-Identifier: MIT
 set -euo pipefail
 
-if [[ $# -ne 2 || ( "$1" != standard && "$1" != roaming ) ]]; then
-    printf 'Usage: bash scripts/build.sh {standard|roaming} NEW_WORK_TREE\n' >&2
+if [[ $# -ne 1 ]]; then
+    printf 'Usage: bash scripts/build.sh NEW_WORK_TREE\n' >&2
     exit 2
 fi
-variant=$1
-worktree=$2
+worktree=$1
 jobs=${JOBS:-4}
 [[ $jobs =~ ^[1-9][0-9]*$ ]]
 repo=$(cd -- "$(dirname -- "$0")/.." && pwd -P)
-metadata="$repo/configs/$variant"
+metadata="$repo/configs"
 base=64900e756efa667774214f9c6b17c113222e01f7
 expected_tree=b77a5a5854786fdd9685ea60dfaccaa851face31
 if [[ -e "$worktree" || -L "$worktree" ]]; then
@@ -36,15 +35,11 @@ done < feeds.conf
 cp -- "$metadata/config.buildinfo" .config
 make defconfig
 test "$(grep -Ec '^CONFIG_PACKAGE_wpad[^=]*=y$' .config)" = 1
-case "$variant" in
-    standard) grep -Fx 'CONFIG_PACKAGE_wpad-basic-mbedtls=y' .config ;;
-    roaming)
-        grep -Fx 'CONFIG_PACKAGE_wpad-mbedtls=y' .config
-        grep -Fx '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' .config
-        grep -Fx 'CONFIG_PACKAGE_usteer=y' .config
-        grep -Fx 'CONFIG_PACKAGE_luci-app-usteer=y' .config
-        ;;
-esac
+grep -Fx 'CONFIG_PACKAGE_wpad-mbedtls=y' .config
+grep -Fx '# CONFIG_PACKAGE_wpad-basic-mbedtls is not set' .config
+grep -Fx 'CONFIG_PACKAGE_usteer=y' .config
+grep -Fx 'CONFIG_PACKAGE_luci-app-usteer=y' .config
+grep -Fx 'CONFIG_PACKAGE_luci=y' .config
 ./scripts/diffconfig.sh | cmp - "$metadata/config.buildinfo"
 make -j"$jobs" download
 make -j"$jobs" world

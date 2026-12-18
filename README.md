@@ -4,23 +4,19 @@
 
 Community port for the Sercomm RP324-C Wi-Fi extender (`sercomm,rp324c`, `ramips/mt7621`). The source is a three-patch series over OpenWrt `v25.12.6`, commit `64900e756efa667774214f9c6b17c113222e01f7`. The port tree ends at `c55f2b2a9bcc64fbf0f67cd92d5cca9108f46af8`. The firmware reports `25.12.6 / r33311-981c978eff`.
 
-| Variant | Packages and use |
-| --- | --- |
-| **Standard** | LuCI and `wpad-basic-mbedtls`. Use the Standard initramfs for the documented installation and recovery path. |
-| **Roaming** | LuCI, full `wpad-mbedtls`, `usteer` and `luci-app-usteer` for 802.11k/v/r. `usteer` starts with the upstream defaults, including IPv4 exchange on logical network `lan`. Configure roaming per site. |
+The firmware includes LuCI, full `wpad-mbedtls`, `usteer` and `luci-app-usteer`. It supports 802.11k/v/r. Enable these features as needed on each wireless network. `usteer` starts with the package defaults, including IPv4 exchange on logical network `lan`. The build adds no custom steering policy.
 
 ## Build
 
-Use a supported Linux build host and install the [OpenWrt build prerequisites](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem). Under WSL, use its Linux filesystem. Run each variant from the candidate repository with a separate, new checkout path.
+Use a supported Linux build host and install the [OpenWrt build prerequisites](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem). Under WSL, use its Linux filesystem. Run the build from the candidate repository and specify a new checkout path.
 
 ```sh
-JOBS=6 bash scripts/build.sh standard ../openwrt-rp324c-standard
-JOBS=6 bash scripts/build.sh roaming ../openwrt-rp324c-roaming
+JOBS=6 bash scripts/build.sh ../openwrt-rp324c
 ```
 
-The script checks the upstream revision and patched Git tree, pins every feed from `feeds.buildinfo`, applies the selected `config.buildinfo` and verifies the generated package manifest and build metadata. The optional Kconfig changes are also recorded in [roaming.config](configs/roaming/roaming.config). Outputs land in `bin/targets/ramips/mt7621/` within each checkout. The recipe pins inputs and package selections. Bit-for-bit reproduction can depend on the host and build signing material.
+The script checks the upstream revision and patched Git tree, pins every feed from `feeds.buildinfo`, applies [`configs/config.buildinfo`](configs/config.buildinfo) and verifies the generated package manifest and build metadata. Outputs land in `bin/targets/ramips/mt7621/`. The recipe pins inputs and package selections. Bit-for-bit reproduction can depend on the host and build signing material.
 
-Firmware belongs in the release archives. Each contains both images, the manifest, the three buildinfo files, `profiles.json` and `sha256sums`. Verify archive and image hashes before use. See [candidate release notes](docs/release.md) for sizes, validation and limitations.
+The release archive contains initramfs, sysupgrade, the manifest, the three buildinfo files, `profiles.json` and `sha256sums`. Verify the archive and image hashes before use. The definitive initramfs awaits a physical TFTP boot test. See [candidate release notes](docs/release.md) for sizes, validation and limitations.
 
 ## Known upstream reports
 

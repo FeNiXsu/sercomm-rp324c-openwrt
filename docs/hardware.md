@@ -21,7 +21,20 @@ In the annotated orientation, from the screw down toward JP4 the pads are marked
 
 ## NAND layout
 
-**OEM evidence.** Local backup records contain files named `mtd4_firmware.bin` and `mtd5_firmware2.bin`, each 32 MiB. These establish the names carried by the records and the captured sizes. The available evidence does not establish the original offsets, every OEM partition or the complete OEM map. Capture the live OEM map before installation. Neither backup is distributed.
+**OEM layout observed in the stock boot log.** Offsets are in bytes and the end is exclusive. The original kernel reports 128 MiB of NAND with 2,048-byte pages and 64 bytes of OOB per page.
+
+| MTD entry | Start | End (exclusive) |
+| --- | ---: | ---: |
+| `ALL` | `0x000000` | `0x7f80000` |
+| `Bootloader` | `0x000000` | `0x080000` |
+| `Config` | `0x080000` | `0x0a0000` |
+| `Factory` | `0x0a0000` | `0x0c0000` |
+| `firmware` | `0x140000` | `0x2140000` |
+| `rootfs` | `0x411859` | `0x2140000` |
+| `rootfs_data` | `0x1020000` | `0x2140000` |
+| `firmware2` | `0x2140000` | `0x4140000` |
+
+`ALL` is an overlapping OEM entry with the endpoint reported above. `rootfs` and the automatically created `rootfs_data` are nested within `firmware`. The OEM kernel marks `rootfs` read-only because its start is not eraseblock-aligned. Each firmware slot spans 32 MiB. Leave unlabelled ranges uninterpreted and capture the live OEM map before installation. OpenWrt retains the `Bootloader`, `Config` and `Factory` ranges, and uses a dedicated kernel partition plus UBI in place of the OEM firmware slots. Source is the private stock boot capture (`Bootlog.txt`, NAND probe and MTD registration).
 
 **OpenWrt layout** from [the port DTS](../patches/0001-ramips-add-support-for-Sercomm-RP324-C.patch). Offsets and lengths are in bytes.
 

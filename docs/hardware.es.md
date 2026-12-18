@@ -21,7 +21,20 @@ En la orientación de la foto, desde el tornillo hacia JP4 los contactos están 
 
 ## Distribución NAND
 
-**Evidencia del OEM.** Los respaldos locales incluyen archivos denominados `mtd4_firmware.bin` y `mtd5_firmware2.bin`, de 32 MiB cada uno. Quedan acreditados los nombres consignados en los respaldos y el tamaño capturado. La evidencia disponible es insuficiente para precisar los offsets originales, todas las particiones o el mapa completo. Captura el mapa del firmware OEM antes de instalar. Los respaldos se conservan en privado.
+**Distribución OEM observada en el arranque de fábrica.** Los offsets están en bytes y el extremo final es exclusivo. El kernel original detecta 128 MiB de NAND, con páginas de 2048 bytes y 64 bytes de OOB por página.
+
+| Entrada MTD | Inicio | Fin (exclusivo) |
+| --- | ---: | ---: |
+| `ALL` | `0x000000` | `0x7f80000` |
+| `Bootloader` | `0x000000` | `0x080000` |
+| `Config` | `0x080000` | `0x0a0000` |
+| `Factory` | `0x0a0000` | `0x0c0000` |
+| `firmware` | `0x140000` | `0x2140000` |
+| `rootfs` | `0x411859` | `0x2140000` |
+| `rootfs_data` | `0x1020000` | `0x2140000` |
+| `firmware2` | `0x2140000` | `0x4140000` |
+
+`ALL` es una entrada OEM solapada que termina en el offset indicado. `rootfs` y `rootfs_data`, creada automáticamente, están dentro de `firmware`. El kernel OEM marca `rootfs` como solo lectura debido a que su inicio no está alineado a un bloque de borrado. Cada slot de firmware ocupa 32 MiB. Captura el mapa OEM en vivo antes de instalar. Las regiones sin etiqueta quedan sin caracterizar. OpenWrt conserva los rangos de `Bootloader`, `Config` y `Factory`, y sustituye los slots OEM de firmware por una partición de kernel y UBI. Fuente privada en `Bootlog.txt`, detección de NAND y registro de MTD.
 
 **Distribución OpenWrt** según [el DTS del port](../patches/0001-ramips-add-support-for-Sercomm-RP324-C.patch). Los offsets y longitudes están en bytes.
 
