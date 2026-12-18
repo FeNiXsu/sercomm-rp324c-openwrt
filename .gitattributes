@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.patch -text
+*.buildinfo text eol=lf
+*.config text eol=lf
+*.manifest text eol=lf
+*.json text eol=lf
+sha256sums text eol=lf
+*.jpg binary

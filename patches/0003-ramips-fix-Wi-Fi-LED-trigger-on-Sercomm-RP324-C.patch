@@ -1,0 +1,22 @@
+From c55f2b2a9bcc64fbf0f67cd92d5cca9108f46af8 Mon Sep 17 00:00:00 2001
+From: Codex <codex@users.noreply.github.com>
+Date: Fri, 18 Dec 2026 02:50:52 -0300
+Subject: [PATCH 3/3] ramips: fix Wi-Fi LED trigger on Sercomm RP324-C
+
+---
+ target/linux/ramips/mt7621/base-files/etc/board.d/01_leds | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds b/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
+index 40020e7..def4534 100644
+--- a/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
++++ b/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
+@@ -212,7 +212,7 @@ oraybox,x3a)
+ sercomm,rp324c)
+ 	ucidef_set_led_default "power" "Power" "green:power" "1"
+ 	ucidef_set_led_netdev "lan" "LAN" "green:lan" "lan" "link tx rx"
+-	ucidef_set_led_wlan "wlan" "Wi-Fi" "green:wifi" "phy1radio"
++	ucidef_set_led_netdev "wlan" "Wi-Fi" "green:wifi" "phy1-ap0" "link"
+ 	;;
+ snr,snr-cpe-me1)
+ 	ucidef_set_led_usbport "usb" "USB" "green:usb" "usb1-port1" "usb2-port1"

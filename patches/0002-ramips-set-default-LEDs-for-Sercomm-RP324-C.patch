@@ -1,0 +1,25 @@
+From 2cbe64a3a01b0a1642cb0064b4e2473254e86fe6 Mon Sep 17 00:00:00 2001
+From: Codex <codex@users.noreply.github.com>
+Date: Thu, 17 Dec 2026 14:09:37 -0300
+Subject: [PATCH 2/3] ramips: set default LEDs for Sercomm RP324-C
+
+---
+ target/linux/ramips/mt7621/base-files/etc/board.d/01_leds | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds b/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
+index ee89f1a..40020e7 100644
+--- a/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
++++ b/target/linux/ramips/mt7621/base-files/etc/board.d/01_leds
+@@ -209,6 +209,11 @@ oraybox,x3a)
+ 	ucidef_set_led_netdev "wan" "wan link" "red:status" "wan"
+ 	ucidef_set_led_netdev "lan" "lan link" "green:status" "br-lan"
+ 	;;
++sercomm,rp324c)
++	ucidef_set_led_default "power" "Power" "green:power" "1"
++	ucidef_set_led_netdev "lan" "LAN" "green:lan" "lan" "link tx rx"
++	ucidef_set_led_wlan "wlan" "Wi-Fi" "green:wifi" "phy1radio"
++	;;
+ snr,snr-cpe-me1)
+ 	ucidef_set_led_usbport "usb" "USB" "green:usb" "usb1-port1" "usb2-port1"
+ 	;;
