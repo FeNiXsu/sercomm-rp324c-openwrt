@@ -17,8 +17,6 @@ Confirma el sufijo del modelo en la etiqueta física. El expediente regulatorio 
 
 [Zona de radios](images/pcb-radios.jpg) · [MT7603E en detalle](images/mt7603e-2ghz.jpg) · [MT7615E en detalle](images/mt7615e-5ghz.jpg)
 
-Fotografías y anotaciones del pinout de Juan Reyes. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-
 En la orientación de la foto, desde el tornillo hacia JP4 los contactos están anotados RX, 3 V, TX y GND. Las etiquetas RX/TX corresponden a la placa. Consulta [conexión serie y seguridad](install.es.md#serie-y-tftp).
 
 ## Distribución NAND
