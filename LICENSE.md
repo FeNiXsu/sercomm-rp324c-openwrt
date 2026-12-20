@@ -2,7 +2,13 @@
 
 The OpenWrt tree and its patches retain the applicable upstream licenses, author notices and SPDX tags. The RP324-C device tree declares `GPL-2.0-or-later OR MIT`. The other changes apply to existing OpenWrt files and retain their applicable licensing. [OpenWrt COPYING](LICENSES/OpenWrt-COPYING) · [GPL-2.0](LICENSES/GPL-2.0).
 
-Original documentation and build scripts in this candidate are provided under the MIT license below. Photographs are project-supplied. Confirm permission, attribution and the proposed CC BY 4.0 terms for those images before public distribution. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Original documentation and build scripts in this candidate are provided under the MIT license below.
+
+## Photographs
+
+All photographs in `docs/images/` are by Juan Reyes. The annotations and graphic edits in `pcb-uart-pins.jpg` are also by Juan Reyes. He authorizes publication and distribution of these images under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+
+Attribution: **Photographs and pinout annotations by Juan Reyes, CC BY 4.0.**
 
 Firmware packages retain their own licenses. The package manifest and pinned source recipes identify the components. The source bundle includes the patched OpenWrt tree, pinned feeds, build configuration and retrieved source inputs. The release ZIP and source bundle reproduce the notice for the five unchanged MediaTek/Ralink radio firmware blobs. [MediaTek/Ralink firmware notice](LICENSES/MediaTek-mt76-firmware.txt).
 

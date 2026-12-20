@@ -17,6 +17,8 @@ Confirm the model suffix on the physical label. The regulatory filing provides e
 
 [Radio section](images/pcb-radios.jpg) · [MT7603E close-up](images/mt7603e-2ghz.jpg) · [MT7615E close-up](images/mt7615e-5ghz.jpg)
 
+Photographs and pinout annotations by Juan Reyes. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 In the annotated orientation, from the screw down toward JP4 the pads are marked RX, 3 V, TX, GND. The RX/TX labels refer to the board. See [serial wiring and safety](install.md#serial-and-tftp).
 
 ## NAND layout
