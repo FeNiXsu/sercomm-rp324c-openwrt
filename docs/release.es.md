@@ -12,9 +12,11 @@ La candidata incluye el port para NAND, la carga a RAM mediante U-Boot original,
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8 478 419 | 8 694 307 |
 
-Tras la aprobación, adjunta el ZIP y `SHA256SUMS.txt`. El ZIP conserva los nombres de OpenWrt y las sumas de ambas imágenes. **Sigue pendiente la prueba física de arranque TFTP de la initramfs definitiva.** La imagen supera 8 MiB en 89 811 bytes. El límite de la partición NAND de 8 MiB corresponde al kernel interno de sysupgrade.
+Tras la aprobación, adjunta el ZIP y `SHA256SUMS.txt`. El ZIP conserva los nombres de OpenWrt y las sumas de ambas imágenes. **El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM.** La imagen supera 8 MiB en 89 811 bytes. El límite de la partición NAND de 8 MiB corresponde al kernel interno de sysupgrade.
 
 ## Validación
+
+- **Initramfs definitiva.** El propietario confirmó la carga por TFTP a SDRAM. Una comprobación de solo lectura por SSH sobre Ethernet confirmó el ID del RP324-C, OpenWrt 25.12.6, la raíz en `tmpfs`, la detección de ambos chips Wi-Fi, UBI asociado a `mtd5`, los paquetes esperados y el valor `netdev` del LED Wi-Fi. Esta comprobación corresponde al arranque en RAM.
 
 - **Pruebas físicas comunicadas en Gemelo 1 y Gemelo 2 con imágenes anteriores.** Arranque por TFTP en RAM, instalación desde OEM en Gemelo 2 conservando U-Boot y sus variables, arranque NAND, instalación con ajustes limpios, sysupgrade conservando la configuración, actualización desde LuCI, Ethernet, ambas radios y sus potencias, UBI/UBIFS y corrección del LED Wi-Fi.
 - **Reset en el snapshot anterior.** La pulsación corta reinició el equipo y la larga restauró los valores de fábrica. La acción WPS específica queda sin implementar.

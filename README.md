@@ -16,7 +16,7 @@ JOBS=6 bash scripts/build.sh ../openwrt-rp324c
 
 The script checks the upstream revision and patched Git tree, pins every feed from `feeds.buildinfo`, applies [`configs/config.buildinfo`](configs/config.buildinfo) and verifies the generated package manifest and build metadata. Outputs land in `bin/targets/ramips/mt7621/`. The recipe pins inputs and package selections. Bit-for-bit reproduction can depend on the host and build signing material.
 
-The release archive contains initramfs, sysupgrade, the manifest, the three buildinfo files, `profiles.json` and `sha256sums`. Verify the archive and image hashes before use. The definitive initramfs awaits a physical TFTP boot test. See [candidate release notes](docs/release.md) for sizes, validation and limitations.
+The release archive contains initramfs, sysupgrade, the manifest, the three buildinfo files, `profiles.json` and `sha256sums`. Verify the archive and image hashes before use. The owner confirmed that the definitive initramfs boots on hardware via TFTP into SDRAM. See [candidate release notes](docs/release.md) for sizes, validation and limitations.
 
 ## Known upstream reports
 

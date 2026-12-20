@@ -2,7 +2,7 @@
 
 [Español](install.es.md) · [Hardware and UART photo](hardware.md)
 
-Use only on a confirmed RP324-C. Gemelo 2 was installed from stock firmware using the original bootloader and its existing variables. The stock log shows U-Boot 1.1.3 (May 18, 2020) and identifies option **1** as the TFTP load to SDRAM. The permanent write happens later in OpenWrt via sysupgrade. This procedure was exercised on earlier builds. The definitive initramfs still awaits a physical TFTP boot test.
+Use only on a confirmed RP324-C. Gemelo 2 was installed from stock firmware using the original bootloader and its existing variables. The stock log shows U-Boot 1.1.3 (May 18, 2020) and identifies option **1** as the TFTP load to SDRAM. The permanent write happens later in OpenWrt via sysupgrade. This procedure was exercised on earlier builds. The owner confirmed that the definitive initramfs boots on hardware via TFTP into SDRAM.
 
 ## Back up the OEM NAND first
 
@@ -46,4 +46,4 @@ sysupgrade -T /tmp/rp324c-sysupgrade.bin
 sysupgrade /tmp/rp324c-sysupgrade.bin
 ```
 
-The SSH example retains settings. The archive may contain credentials. If settings are kept, an existing entry in `/etc/config/system` can retain the old Wi-Fi LED trigger. Set the entry in LuCI to `netdev`, device `phy1-ap0`, mode `link` if needed. Keep a previously validated recovery image available locally until the definitive initramfs passes a physical UART/TFTP test.
+The SSH example retains settings. The archive may contain credentials. If settings are kept, an existing entry in `/etc/config/system` can retain the old Wi-Fi LED trigger. Set the entry in LuCI to `netdev`, device `phy1-ap0`, mode `link` if needed. Keep a verified copy of the initramfs available locally for UART/TFTP recovery.

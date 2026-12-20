@@ -12,9 +12,11 @@ The release candidate includes a NAND-aware port with the stock U-Boot RAM-boot 
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8,478,419 | 8,694,307 |
 
-After approval, upload the ZIP and `SHA256SUMS.txt`. The ZIP keeps the OpenWrt filenames and the checksums for both images. **Physical TFTP boot of the definitive initramfs remains pending.** The image is 89,811 bytes over 8 MiB. The 8 MiB NAND partition limit applies to the kernel inside sysupgrade.
+After approval, upload the ZIP and `SHA256SUMS.txt`. The ZIP keeps the OpenWrt filenames and the checksums for both images. **The owner confirmed a successful physical TFTP boot of the definitive initramfs into SDRAM.** The image is 89,811 bytes over 8 MiB. The 8 MiB NAND partition limit applies to the kernel inside sysupgrade.
 
 ## Validation
+
+- **Definitive initramfs.** The owner confirmed TFTP loading into SDRAM. A read-only SSH check over wired Ethernet confirmed the RP324-C board ID, OpenWrt 25.12.6, a `tmpfs` root, detection of both Wi-Fi chipsets, UBI attached to `mtd5`, the expected packages and the `netdev` Wi-Fi LED default. This check covered the RAM boot.
 
 - **Physical validation reported on Gemelo 1 and Gemelo 2 using earlier images.** TFTP boot to RAM, stock-to-OpenWrt install on Gemelo 2 with original U-Boot and its settings, NAND boot, installation with clean configuration, sysupgrade with retained settings, LuCI upgrade, Ethernet, both radios and their transmit power, UBI/UBIFS and Wi-Fi LED correction.
 - **Reset testing on the earlier snapshot.** Short press rebooted and long press restored factory defaults. A dedicated WPS action has not been implemented.
