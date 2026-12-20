@@ -12,7 +12,7 @@ The release candidate includes a NAND-aware port with the stock U-Boot RAM-boot 
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8,478,419 | 8,694,307 |
 
-After approval, upload the ZIP and `SHA256SUMS.txt`. The ZIP keeps the OpenWrt filenames and the checksums for both images. **The owner confirmed a successful physical TFTP boot of the definitive initramfs into SDRAM.** The image is 89,811 bytes over 8 MiB. The 8 MiB NAND partition limit applies to the kernel inside sysupgrade.
+The first public release is prepared as a pre-release (`v25.12.6-rp324c-rc1`). The ZIP retains the OpenWrt filenames, both image checksums and licensing notices. `rp324c-25.12.6-rc1-sources.tar.zst` contains the build sources. `SHA256SUMS.txt` verifies both release archives. **The owner confirmed a successful physical TFTP boot of the definitive initramfs into SDRAM.** The image is 89,811 bytes over 8 MiB. The 8 MiB NAND partition limit applies to the kernel inside sysupgrade.
 
 ## Validation
 
@@ -21,6 +21,6 @@ After approval, upload the ZIP and `SHA256SUMS.txt`. The ZIP keeps the OpenWrt f
 - **Physical validation reported on Gemelo 1 and Gemelo 2 using earlier images.** TFTP boot to RAM, stock-to-OpenWrt install on Gemelo 2 with original U-Boot and its settings, NAND boot, installation with clean configuration, sysupgrade with retained settings, LuCI upgrade, Ethernet, both radios and their transmit power, UBI/UBIFS and Wi-Fi LED correction.
 - **Reset testing on the earlier snapshot.** Short press rebooted and long press restored factory defaults. A dedicated WPS action has not been implemented.
 - **Wireless mobility tested physically.** Fast Transition 802.11r between radios on the same AP and between the two RP324-C devices, Usteer information exchange, 802.11k Neighbor Report generation and synchronization, and 802.11v BSS Transition Management enabled. This last result establishes enablement. Client acceptance of each BTM request was not measured.
-- **Static validation on these specific release assets.** SHA‑256, uImage header and payload CRCs, embedded DTB and LED defaults, matching manifest and pinned feeds, and sysupgrade compatibility `1.1`. Match the firmware tested on hardware to these exact hashes before declaring that every candidate binary passed physical testing.
+- **Static validation on these specific release assets.** SHA‑256, uImage header and payload CRCs, embedded DTB and LED defaults, matching manifest and pinned feeds, and sysupgrade compatibility `1.1`. The last port change adjusts the green Wi-Fi LED. Persistent installation and LuCI updates were tested on earlier builds.
 
 See [installation](install.md), [hardware and NAND](hardware.md) and the [upstream issue references](../README.md#known-upstream-reports).

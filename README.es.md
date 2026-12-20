@@ -16,7 +16,7 @@ JOBS=6 bash scripts/build.sh ../openwrt-rp324c
 
 El script comprueba la revisión de OpenWrt y el árbol Git con parches, fija todos los feeds mediante `feeds.buildinfo`, aplica [`configs/config.buildinfo`](configs/config.buildinfo) y verifica el manifiesto y los metadatos generados. Las salidas quedan en `bin/targets/ramips/mt7621/`. La receta fija las fuentes y los paquetes seleccionados. La reproducción byte a byte puede depender del host y del material de firma de la compilación.
 
-El archivo de lanzamiento incluye initramfs, sysupgrade, el manifiesto, los tres buildinfo, `profiles.json` y `sha256sums`. Verifica los hashes del archivo y de las imágenes antes de usarlas. El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM. Consulta las [notas candidatas](docs/release.es.md) para ver tamaños, validación y limitaciones.
+El archivo de lanzamiento incluye initramfs, sysupgrade, el manifiesto, los tres buildinfo, `profiles.json` y `sha256sums`, además de los avisos de licencia. El paquete de fuentes acompaña al firmware. Verifica los hashes del archivo y de las imágenes antes de usarlas. El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM. Consulta las [notas candidatas](docs/release.es.md) para ver tamaños, validación y limitaciones.
 
 ## Problemas documentados en upstream
 

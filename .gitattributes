@@ -7,3 +7,4 @@
 *.json text eol=lf
 sha256sums text eol=lf
 *.jpg binary
+LICENSES/MediaTek-mt76-firmware.txt -text whitespace=-blank-at-eol

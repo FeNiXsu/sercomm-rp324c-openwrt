@@ -12,7 +12,7 @@ La candidata incluye el port para NAND, la carga a RAM mediante U-Boot original,
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8 478 419 | 8 694 307 |
 
-Tras la aprobación, adjunta el ZIP y `SHA256SUMS.txt`. El ZIP conserva los nombres de OpenWrt y las sumas de ambas imágenes. **El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM.** La imagen supera 8 MiB en 89 811 bytes. El límite de la partición NAND de 8 MiB corresponde al kernel interno de sysupgrade.
+La primera publicación se prepara como versión preliminar (`v25.12.6-rp324c-rc1`). El ZIP conserva los nombres de OpenWrt, las sumas de ambas imágenes y los avisos de licencia. El archivo `rp324c-25.12.6-rc1-sources.tar.zst` reúne las fuentes de la compilación. `SHA256SUMS.txt` verifica ambos archivos de lanzamiento. **El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM.** La imagen supera 8 MiB en 89 811 bytes. El límite de la partición NAND de 8 MiB corresponde al kernel interno de sysupgrade.
 
 ## Validación
 
@@ -21,6 +21,6 @@ Tras la aprobación, adjunta el ZIP y `SHA256SUMS.txt`. El ZIP conserva los nomb
 - **Pruebas físicas comunicadas en Gemelo 1 y Gemelo 2 con imágenes anteriores.** Arranque por TFTP en RAM, instalación desde OEM en Gemelo 2 conservando U-Boot y sus variables, arranque NAND, instalación con ajustes limpios, sysupgrade conservando la configuración, actualización desde LuCI, Ethernet, ambas radios y sus potencias, UBI/UBIFS y corrección del LED Wi-Fi.
 - **Reset en el snapshot anterior.** La pulsación corta reinició el equipo y la larga restauró los valores de fábrica. La acción WPS específica queda sin implementar.
 - **Movilidad inalámbrica probada físicamente.** Fast Transition 802.11r entre radios de un mismo AP y entre los dos RP324-C, intercambio de información de Usteer, generación y sincronización de Neighbor Reports 802.11k, y habilitación de BSS Transition Management 802.11v. Este último resultado confirma la habilitación. La aceptación de cada solicitud BTM por parte del cliente queda sin medir.
-- **Verificación estática de estos archivos exactos.** SHA‑256, CRC de cabecera y carga uImage, DTB y valores de LED incorporados, manifiesto y feeds fijados y compatibilidad sysupgrade `1.1`. Correlaciona el firmware de las pruebas físicas con los SHA‑256 publicados antes de afirmar que cada binario candidato pasó una prueba física.
+- **Verificación estática de estos archivos exactos.** SHA‑256, CRC de cabecera y carga uImage, DTB y valores de LED incorporados, manifiesto y feeds fijados y compatibilidad sysupgrade `1.1`. La última modificación del port ajusta el LED verde Wi-Fi. Las pruebas de instalación persistente y de actualización mediante LuCI corresponden a compilaciones anteriores.
 
 Consulta [instalación](install.es.md), [hardware y NAND](hardware.es.md) y las [referencias upstream](../README.es.md#problemas-documentados-en-upstream).

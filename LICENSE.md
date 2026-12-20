@@ -4,7 +4,7 @@ The OpenWrt tree and its patches retain the applicable upstream licenses, author
 
 Original documentation and build scripts in this candidate are provided under the MIT license below. Photographs are project-supplied. Confirm permission, attribution and the proposed CC BY 4.0 terms for those images before public distribution. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-Firmware packages retain their own licenses. The package manifests and pinned source recipes identify the components. Before distributing binaries, verify the corresponding-source and notices arrangements for the exact builds.
+Firmware packages retain their own licenses. The package manifest and pinned source recipes identify the components. The source bundle includes the patched OpenWrt tree, pinned feeds, build configuration and retrieved source inputs. The release ZIP and source bundle reproduce the notice for the five unchanged MediaTek/Ralink radio firmware blobs. [MediaTek/Ralink firmware notice](LICENSES/MediaTek-mt76-firmware.txt).
 
 ## MIT license for original documentation and scripts
 
