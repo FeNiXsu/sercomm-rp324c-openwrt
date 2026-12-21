@@ -2,7 +2,7 @@
 
 [Español](install.es.md) · [Hardware and UART photo](hardware.md)
 
-Use only on a confirmed RP324-C. Gemelo 2 was installed from stock firmware using the original bootloader and its existing variables. The stock log shows U-Boot 1.1.3 (May 18, 2020) and identifies option **1** as the TFTP load to SDRAM. The permanent write happens later in OpenWrt via sysupgrade. This procedure was exercised on earlier builds. The owner confirmed that the definitive initramfs boots on hardware via TFTP into SDRAM.
+Use only on a confirmed RP324-C. The second RP324-C unit was installed from stock firmware using the original bootloader and its existing variables. The stock log shows U-Boot 1.1.3 (May 18, 2020) and identifies option **1** as the TFTP load to SDRAM. The permanent write happens later in OpenWrt via sysupgrade. This procedure was exercised on earlier builds. The owner confirmed that the definitive initramfs boots on hardware via TFTP into SDRAM.
 
 ## Back up the OEM NAND first
 
