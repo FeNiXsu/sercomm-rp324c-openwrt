@@ -22,7 +22,7 @@ Releases also include the firmware ZIP, the source bundle and the archive checks
 
 ### 2. Connect the serial console
 
-Unplug the RP324-C before opening it or soldering. Use the [annotated PCB photo](docs/images/pcb-uart-pins.jpg) to identify the pads. Solder three pins or wires and connect a **3.3 V logic-level USB-to-UART adapter** such as a CP2102.
+Unplug the RP324-C before opening it or soldering. Use the [annotated PCB photo](docs/images/pcb-uart-pins.jpg) to identify the pads. Solder three pins or wires and connect a **3.3 V logic-level USB-to-UART adapter** such as a CP2102. See the [PCB with the pins soldered](docs/images/pcb-front-soldered-uart.jpg).
 
 | RP324-C pad | USB UART adapter |
 | --- | --- |

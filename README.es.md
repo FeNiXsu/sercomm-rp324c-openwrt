@@ -22,7 +22,7 @@ En Releases también están el ZIP del firmware, el paquete de fuentes y las sum
 
 ### 2. Conecta la consola serie
 
-Desenchufa el RP324-C antes de abrirlo o soldar. Localiza los contactos en la [foto anotada de la PCB](docs/images/pcb-uart-pins.jpg). Suelda tres pines o cables y conecta un **adaptador USB a UART de lógica de 3,3 V**, por ejemplo un CP2102.
+Desenchufa el RP324-C antes de abrirlo o soldar. Localiza los contactos en la [foto anotada de la PCB](docs/images/pcb-uart-pins.jpg). Suelda tres pines o cables y conecta un **adaptador USB a UART de lógica de 3,3 V**, por ejemplo un CP2102. Consulta la [foto de la PCB con los pines soldados](docs/images/pcb-front-soldered-uart.jpg).
 
 | Contacto del RP324-C | Adaptador USB UART |
 | --- | --- |

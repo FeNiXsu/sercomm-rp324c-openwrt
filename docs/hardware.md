@@ -11,7 +11,17 @@
 | Serial | UART at 57600 baud, 8N1. See the annotated photo. |
 | Buttons | Reset short press rebooted the unit and a long press restored defaults in the earlier snapshot tests. The DTS identifies WPS. A dedicated WPS action is absent. |
 
+## Exterior
+
+![Assembled RP324-C showing the front LEDs, an angled view, the mains plug and the LAN port beside Reset](images/rp324c-assembled.jpg)
+
 Confirm the model suffix on the physical label. The regulatory filing provides exterior views of the RP324 family. [RP324 exterior photos](https://fccid.io/P27RP324/External-Photos/External-Photos-4554311).
+
+## PCB and UART
+
+| Front of the PCB with the UART pins soldered | Reverse side of the PCB |
+| --- | --- |
+| ![Front of the PCB with three soldered UART pins](images/pcb-front-soldered-uart.jpg) | ![Reverse side of the PCB](images/pcb-reverse-overview.jpg) |
 
 ![PCB UART pin labels RX, 3v, TX and GND](images/pcb-uart-pins.jpg)
 

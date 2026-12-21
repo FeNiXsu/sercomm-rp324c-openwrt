@@ -11,7 +11,17 @@
 | Serie | UART a 57600 baudios, 8N1. Véase la foto anotada. |
 | Botones | En las pruebas del snapshot anterior, una pulsación corta de Reset reinició el equipo y una larga restauró los valores de fábrica. El DTS identifica WPS. El port carece de una acción WPS dedicada. |
 
+## Exterior
+
+![RP324-C ensamblado con vistas de los LED frontales, la carcasa en ángulo, el enchufe y el puerto LAN junto a Reset](images/rp324c-assembled.jpg)
+
 Confirma el sufijo del modelo en la etiqueta física. El expediente regulatorio aporta vistas del exterior de la familia RP324. [Fotografías exteriores del RP324](https://fccid.io/P27RP324/External-Photos/External-Photos-4554311).
+
+## PCB y UART
+
+| Cara frontal de la PCB con los pines UART soldados | Cara posterior de la PCB |
+| --- | --- |
+| ![Cara frontal de la PCB con tres pines UART soldados](images/pcb-front-soldered-uart.jpg) | ![Cara posterior de la PCB](images/pcb-reverse-overview.jpg) |
 
 ![Pines UART de la PCB marcados RX, 3 V, TX y GND](images/pcb-uart-pins.jpg)
 
