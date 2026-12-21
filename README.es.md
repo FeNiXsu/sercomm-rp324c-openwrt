@@ -41,7 +41,16 @@ Deja el contacto **3 V** sin conectar. Mantén la zona de tensión de red cerrad
 
 ### 4. Instala OpenWrt en la NAND
 
-Con la initramfs en marcha, copia la imagen **sysupgrade** a `/tmp` por Ethernet. Si OpenWrt usa su IP predeterminada `192.168.1.1`, ejecuta esto desde el PC:
+Con la initramfs en marcha, usa la imagen **sysupgrade** verificada para la primera instalación en la NAND.
+
+#### Opción 1 — LuCI
+
+1. Abre LuCI en [http://192.168.1.1](http://192.168.1.1). Ve a **System → Backup / Flash Firmware** y luego a **Flash new firmware image → Flash image…**.
+2. Sube la imagen **sysupgrade** y comprueba que LuCI la valide. Desmarca **Keep settings and retain the current configuration** para esta primera instalación y pulsa **Continue**. Si la validación falla, detente.
+
+#### Opción 2 — SSH y SCP
+
+Copia la imagen **sysupgrade** a `/tmp` por Ethernet. Si OpenWrt usa su IP predeterminada `192.168.1.1`, ejecuta esto desde el PC:
 
 ```sh
 scp -O openwrt-ramips-mt7621-sercomm_rp324c-squashfs-sysupgrade.bin root@192.168.1.1:/tmp/rp324c-sysupgrade.bin
