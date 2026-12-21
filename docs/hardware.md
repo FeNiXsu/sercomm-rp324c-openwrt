@@ -17,6 +17,8 @@
 
 Confirm the model suffix on the physical label. The regulatory filing provides exterior views of the RP324 family. [RP324 exterior photos](https://fccid.io/P27RP324/External-Photos/External-Photos-4554311).
 
+![Exterior label showing the Sercomm RP324-C model marking](images/exterior-label.jpg)
+
 ## PCB and UART
 
 | Front of the PCB with the UART pins soldered | Reverse side of the PCB |
@@ -31,6 +33,8 @@ In the annotated orientation, from the screw down toward JP4 the pads are marked
 
 ## NAND layout
 
+The port deliberately replaces the two factory firmware slots with a single OpenWrt installation. The kernel has a dedicated partition for the original U-Boot, and UBI uses the rest of the NAND after the kernel. This gives the root filesystem and writable overlay more room. Recovery from an unbootable OpenWrt installation is manual. While U-Boot is functional, use the serial console to [boot initramfs into RAM over TFTP](install.md#serial-and-tftp) and reinstall with sysupgrade.
+
 **OEM layout observed in the stock boot log.** Offsets are in bytes and the end is exclusive. The original kernel reports 128 MiB of NAND with 2,048-byte pages and 64 bytes of OOB per page.
 
 | MTD entry | Start | End (exclusive) |
@@ -44,7 +48,7 @@ In the annotated orientation, from the screw down toward JP4 the pads are marked
 | `rootfs_data` | `0x1020000` | `0x2140000` |
 | `firmware2` | `0x2140000` | `0x4140000` |
 
-`ALL` is an overlapping OEM entry with the endpoint reported above. `rootfs` and the automatically created `rootfs_data` are nested within `firmware`. The OEM kernel marks `rootfs` read-only because its start is not eraseblock-aligned. Each firmware slot spans 32 MiB. Leave unlabelled ranges uninterpreted and capture the live OEM map before installation. OpenWrt retains the `Bootloader`, `Config` and `Factory` ranges, and uses a dedicated kernel partition plus UBI in place of the OEM firmware slots. Source is the private stock boot capture (`Bootlog.txt`, NAND probe and MTD registration).
+`ALL` is an overlapping OEM entry with the endpoint reported above. `rootfs` and the automatically created `rootfs_data` are nested within `firmware`. The OEM kernel marks `rootfs` read-only because its start is not eraseblock-aligned. Each firmware slot spans 32 MiB. The captured factory boot uses SquashFS and JFFS2 directly on MTD. Leave unlabelled ranges uninterpreted and capture the live OEM map before installation. Source is the private stock boot capture (`Bootlog.txt`).
 
 **OpenWrt layout** from [the port DTS](../patches/0001-ramips-add-support-for-Sercomm-RP324-C.patch). Offsets and lengths are in bytes.
 
@@ -57,7 +61,7 @@ In the annotated orientation, from the screw down toward JP4 the pads are marked
 | `kernel` | `0x140000` | `0x800000` | 8 MiB |
 | `ubi` | `0x940000` | `0x76c0000` | 118.75 MiB |
 
-The DTS marks `Bootloader`, `Factory` and `reserved` read-only. Board-specific calibration and MAC data are read on-device from NVMEM. The kernel remains in its dedicated NAND partition for the original bootloader. UBI manages volumes, wear and bad eraseblocks in the remaining firmware area. OpenWrt stores the read-only SquashFS root and uses UBIFS for writable overlay data. [Linux kernel UBI/UBIFS documentation](https://www.kernel.org/doc/html/latest/filesystems/ubifs.html).
+OpenWrt retains the `Bootloader`, `Config` and `Factory` ranges. The DTS marks `Bootloader`, `Factory` and `reserved` read-only. Board-specific calibration and MAC data are read on-device from NVMEM. UBI manages volumes, wear leveling and bad eraseblocks within its 118.75 MiB partition. OpenWrt stores the read-only SquashFS root there and uses UBIFS for the writable overlay. The kernel and earlier partitions sit outside the UBI-managed area. [Linux kernel UBI/UBIFS documentation](https://www.kernel.org/doc/html/latest/filesystems/ubifs.html).
 
 ## LEDs
 

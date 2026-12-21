@@ -17,6 +17,8 @@
 
 Confirma el sufijo del modelo en la etiqueta física. El expediente regulatorio aporta vistas del exterior de la familia RP324. [Fotografías exteriores del RP324](https://fccid.io/P27RP324/External-Photos/External-Photos-4554311).
 
+![Etiqueta exterior del Sercomm donde figura el modelo RP324-C](images/exterior-label.jpg)
+
 ## PCB y UART
 
 | Cara frontal de la PCB con los pines UART soldados | Cara posterior de la PCB |
@@ -31,6 +33,8 @@ En la orientación de la foto, desde el tornillo hacia JP4 los contactos están 
 
 ## Distribución NAND
 
+El port sustituye deliberadamente los dos bancos de firmware de fábrica por una sola instalación de OpenWrt. El kernel tiene una partición dedicada para el U-Boot original, y UBI ocupa el resto de la NAND a partir del final del kernel. Así queda más espacio para el sistema raíz y la capa escribible. Si OpenWrt deja de arrancar, la recuperación es manual. Mientras U-Boot funcione, se puede [arrancar la initramfs en RAM por TFTP](install.es.md#serie-y-tftp) desde la consola serie y reinstalar con sysupgrade.
+
 **Distribución OEM observada en el arranque de fábrica.** Los offsets están en bytes y el extremo final es exclusivo. El kernel original detecta 128 MiB de NAND, con páginas de 2048 bytes y 64 bytes de OOB por página.
 
 | Entrada MTD | Inicio | Fin (exclusivo) |
@@ -44,7 +48,7 @@ En la orientación de la foto, desde el tornillo hacia JP4 los contactos están 
 | `rootfs_data` | `0x1020000` | `0x2140000` |
 | `firmware2` | `0x2140000` | `0x4140000` |
 
-`ALL` es una entrada OEM solapada que termina en el offset indicado. `rootfs` y `rootfs_data`, creada automáticamente, están dentro de `firmware`. El kernel OEM marca `rootfs` como solo lectura debido a que su inicio no está alineado a un bloque de borrado. Cada slot de firmware ocupa 32 MiB. Captura el mapa OEM en vivo antes de instalar. Las regiones sin etiqueta quedan sin caracterizar. OpenWrt conserva los rangos de `Bootloader`, `Config` y `Factory`, y sustituye los slots OEM de firmware por una partición de kernel y UBI. Fuente privada en `Bootlog.txt`, detección de NAND y registro de MTD.
+`ALL` es una entrada OEM solapada que termina en el offset indicado. `rootfs` y `rootfs_data`, creada automáticamente, están dentro de `firmware`. El kernel OEM marca `rootfs` como solo lectura debido a que su inicio no está alineado a un bloque de borrado. Cada banco de firmware ocupa 32 MiB. El arranque de fábrica registrado usa SquashFS y JFFS2 directamente sobre MTD. Captura el mapa OEM en vivo antes de instalar. Las regiones sin etiqueta quedan sin caracterizar. Fuente privada en `Bootlog.txt`.
 
 **Distribución OpenWrt** según [el DTS del port](../patches/0001-ramips-add-support-for-Sercomm-RP324-C.patch). Los offsets y longitudes están en bytes.
 
@@ -57,7 +61,7 @@ En la orientación de la foto, desde el tornillo hacia JP4 los contactos están 
 | `kernel` | `0x140000` | `0x800000` | 8 MiB |
 | `ubi` | `0x940000` | `0x76c0000` | 118.75 MiB |
 
-El DTS marca `Bootloader`, `Factory` y `reserved` como solo lectura. El equipo lee la calibración y las MAC propias mediante NVMEM. El kernel conserva una partición NAND dedicada para el bootloader original. UBI gestiona los volúmenes, el desgaste y los bloques defectuosos en el área restante del firmware. OpenWrt aloja el sistema raíz SquashFS de solo lectura y usa UBIFS para la capa escribible. [Documentación UBI/UBIFS del kernel Linux](https://www.kernel.org/doc/html/latest/filesystems/ubifs.html).
+OpenWrt conserva los rangos de `Bootloader`, `Config` y `Factory`. El DTS marca `Bootloader`, `Factory` y `reserved` como solo lectura. El equipo lee la calibración y las MAC propias mediante NVMEM. UBI gestiona los volúmenes, el reparto del desgaste y los bloques de borrado defectuosos dentro de su partición de 118,75 MiB. OpenWrt guarda ahí el sistema raíz SquashFS de solo lectura y usa UBIFS para la capa escribible. El kernel y las particiones anteriores quedan fuera del área administrada por UBI. [Documentación UBI/UBIFS del kernel Linux](https://www.kernel.org/doc/html/latest/filesystems/ubifs.html).
 
 ## LEDs
 
