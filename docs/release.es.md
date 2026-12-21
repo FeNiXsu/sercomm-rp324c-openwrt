@@ -23,4 +23,12 @@ La primera publicación se prepara como versión preliminar (`v25.12.6-rp324c-rc
 - **Movilidad inalámbrica probada físicamente.** Fast Transition 802.11r entre radios de un mismo AP y entre los dos RP324-C, intercambio de información de Usteer, generación y sincronización de Neighbor Reports 802.11k, y habilitación de BSS Transition Management 802.11v. Este último resultado confirma la habilitación. La aceptación de cada solicitud BTM por parte del cliente queda sin medir.
 - **Verificación estática de estos archivos exactos.** SHA‑256, CRC de cabecera y carga uImage, DTB y valores de LED incorporados, manifiesto y feeds fijados y compatibilidad sysupgrade `1.1`. La última modificación del port ajusta el LED verde Wi-Fi. Las pruebas de instalación persistente y de actualización mediante LuCI corresponden a compilaciones anteriores.
 
-Consulta [instalación](install.es.md), [hardware y NAND](hardware.es.md) y las [referencias upstream](../README.es.md#problemas-documentados-en-upstream).
+Consulta [instalación](install.es.md), [hardware y NAND](hardware.es.md) y las [limitaciones conocidas](../README.es.md#limitaciones-conocidas).
+
+## Problema conocido durante Fast Transition 802.11r
+
+En ambos RP324-C, hostapd registró repetidamente `nl80211: kernel reports: key addition failed` durante Fast Transition 802.11r, justo antes de registrar la asociación del cliente con `auth_alg=ft`. La secuencia coincide con la descrita en upstream para la instalación prematura de la PTK. El mensaje por sí solo no demuestra que el roaming haya fallado. No se ha establecido una relación causal entre el mensaje y las pérdidas de conectividad observadas en zonas de baja cobertura.
+
+El reporte original sigue abierto. La propuesta anterior para mac80211 se cerró sin integrarse y la propuesta para hostapd sigue abierta y sin integrar. [OpenWrt #9071](https://github.com/openwrt/openwrt/issues/9071) · [PR de mac80211 #23181](https://github.com/openwrt/openwrt/pull/23181) · [PR de hostapd #26652](https://github.com/openwrt/openwrt/pull/26652).
+
+Cuando OpenWrt integre una corrección, comprobar que esté incluida en la versión que usa el port y repetir las pruebas físicas de Fast Transition en las dos unidades. Este seguimiento no bloquea RC1.

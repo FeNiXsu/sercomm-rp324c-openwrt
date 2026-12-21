@@ -18,8 +18,16 @@ The script checks the upstream revision and patched Git tree, pins every feed fr
 
 The release archive contains initramfs, sysupgrade, the manifest, the three buildinfo files, `profiles.json` and `sha256sums`, along with licensing notices. The source bundle accompanies the firmware. Verify the archive and image hashes before use. The owner confirmed that the definitive initramfs boots on hardware via TFTP into SDRAM. See [candidate release notes](docs/release.md) for sizes, validation and limitations.
 
-## Known upstream reports
+## Known limitations
 
-The tests recorded `Unexpected Link measurement report, token 1` and `nl80211: kernel reports: key addition failed`. Upstream reports provide context. The tests did not establish the cause on this device, and the MT76 report concerns another device. [OpenWrt #25918](https://github.com/openwrt/openwrt/issues/25918) · [OpenWrt #9071](https://github.com/openwrt/openwrt/issues/9071) · [MT76 #1098](https://github.com/openwrt/mt76/issues/1098).
+The tests also recorded `Unexpected Link measurement report, token 1`. A separate MT76 report describes the key-addition message on another device. [OpenWrt #25918](https://github.com/openwrt/openwrt/issues/25918) · [MT76 #1098](https://github.com/openwrt/mt76/issues/1098).
+
+### 802.11r Fast Transition warning
+
+On both RP324-C units, hostapd repeatedly logged `nl80211: kernel reports: key addition failed` during 802.11r Fast Transition, immediately before recording the client association with `auth_alg=ft`. This sequence is consistent with the upstream report about early PTK installation. The message alone does not establish that roaming failed. We have not established a causal link between the message and connectivity losses observed in areas with weak coverage.
+
+The original report remains open. The earlier mac80211 proposal was closed without merging, and the hostapd proposal is open and unmerged. [OpenWrt issue #9071](https://github.com/openwrt/openwrt/issues/9071) · [mac80211 PR #23181](https://github.com/openwrt/openwrt/pull/23181) · [hostapd PR #26652](https://github.com/openwrt/openwrt/pull/26652).
+
+Once OpenWrt integrates a fix, verify that it is included in the version used by the port and repeat physical Fast Transition tests on the two units. This follow-up does not block RC1.
 
 [Licensing](LICENSE.md) · [Release checklist](docs/review.md)

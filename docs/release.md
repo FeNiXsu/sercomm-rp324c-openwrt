@@ -23,4 +23,12 @@ The first public release is prepared as a pre-release (`v25.12.6-rp324c-rc1`). T
 - **Wireless mobility tested physically.** Fast Transition 802.11r between radios on the same AP and between the two RP324-C devices, Usteer information exchange, 802.11k Neighbor Report generation and synchronization, and 802.11v BSS Transition Management enabled. This last result establishes enablement. Client acceptance of each BTM request was not measured.
 - **Static validation on these specific release assets.** SHA‑256, uImage header and payload CRCs, embedded DTB and LED defaults, matching manifest and pinned feeds, and sysupgrade compatibility `1.1`. The last port change adjusts the green Wi-Fi LED. Persistent installation and LuCI updates were tested on earlier builds.
 
-See [installation](install.md), [hardware and NAND](hardware.md) and the [upstream issue references](../README.md#known-upstream-reports).
+See [installation](install.md), [hardware and NAND](hardware.md) and [known limitations](../README.md#known-limitations).
+
+## Known issue during 802.11r Fast Transition
+
+On both RP324-C units, hostapd repeatedly logged `nl80211: kernel reports: key addition failed` during 802.11r Fast Transition, immediately before recording the client association with `auth_alg=ft`. This sequence is consistent with the upstream report about early PTK installation. The message alone does not establish that roaming failed. We have not established a causal link between the message and connectivity losses observed in areas with weak coverage.
+
+The original report remains open. The earlier mac80211 proposal was closed without merging, and the hostapd proposal is open and unmerged. [OpenWrt issue #9071](https://github.com/openwrt/openwrt/issues/9071) · [mac80211 PR #23181](https://github.com/openwrt/openwrt/pull/23181) · [hostapd PR #26652](https://github.com/openwrt/openwrt/pull/26652).
+
+Once OpenWrt integrates a fix, verify that it is included in the version used by the port and repeat physical Fast Transition tests on the two units. This follow-up does not block RC1.
