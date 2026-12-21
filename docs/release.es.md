@@ -12,6 +12,8 @@ La candidata incluye el port para NAND, la carga a RAM mediante U-Boot original,
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8 478 419 | 8 694 307 |
 
+Las imágenes también están adjuntas por separado como `openwrt-ramips-mt7621-sercomm_rp324c-initramfs-kernel.bin` y `openwrt-ramips-mt7621-sercomm_rp324c-squashfs-sysupgrade.bin`. Verifica esas descargas con `SHA256SUMS-images.txt`. Para una primera instalación, [empieza por el README](../README.es.md#instalar-desde-el-firmware-de-fábrica).
+
 La primera publicación se prepara como versión preliminar (`v25.12.6-rp324c-rc1`). El ZIP conserva los nombres de OpenWrt, las sumas de ambas imágenes y los avisos de licencia. El archivo `rp324c-25.12.6-rc1-sources.tar.zst` reúne las fuentes de la compilación. `SHA256SUMS.txt` verifica ambos archivos de lanzamiento. **El propietario confirmó el arranque físico de la initramfs definitiva por TFTP a SDRAM.** La imagen supera 8 MiB en 89 811 bytes. El límite de la partición NAND de 8 MiB corresponde al kernel interno de sysupgrade.
 
 ## Validación

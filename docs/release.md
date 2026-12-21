@@ -12,6 +12,8 @@ The release candidate includes a NAND-aware port with the stock U-Boot RAM-boot 
 | --- | ---: | ---: |
 | `rp324c-25.12.6-rc1.zip` | 8,478,419 | 8,694,307 |
 
+The individual images are also attached as `openwrt-ramips-mt7621-sercomm_rp324c-initramfs-kernel.bin` and `openwrt-ramips-mt7621-sercomm_rp324c-squashfs-sysupgrade.bin`. Verify those downloads with `SHA256SUMS-images.txt`. For a first install, [start with the README](../README.md#install-from-the-stock-firmware).
+
 The first public release is prepared as a pre-release (`v25.12.6-rp324c-rc1`). The ZIP retains the OpenWrt filenames, both image checksums and licensing notices. `rp324c-25.12.6-rc1-sources.tar.zst` contains the build sources. `SHA256SUMS.txt` verifies both release archives. **The owner confirmed a successful physical TFTP boot of the definitive initramfs into SDRAM.** The image is 89,811 bytes over 8 MiB. The 8 MiB NAND partition limit applies to the kernel inside sysupgrade.
 
 ## Validation

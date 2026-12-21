@@ -13,4 +13,4 @@
 
 ## Preparación en GitHub
 
-Confirma la cuenta propietaria y el nombre del repositorio. Crea un borrador marcado como pre-release con el tag `v25.12.6-rp324c-rc1` y las [notas de lanzamiento](release.es.md). Adjunta `rp324c-25.12.6-rc1.zip`, `rp324c-25.12.6-rc1-sources.tar.zst` y `SHA256SUMS.txt` al mismo lanzamiento. La publicación queda para la aprobación final. [Documentación de GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
+Usa el borrador preliminar `v25.12.6-rp324c-rc1` con las [notas de lanzamiento](release.es.md). Comprueba que incluya ambas imágenes por separado y `SHA256SUMS-images.txt`, además del ZIP del firmware, el paquete de fuentes y `SHA256SUMS.txt`. La publicación queda para la aprobación final. [Documentación de GitHub Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).

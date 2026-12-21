@@ -2,11 +2,72 @@
 
 [English](README.md) · [Hardware y NAND](docs/hardware.es.md) · [Instalación y respaldo](docs/install.es.md)
 
-Port comunitario para el extensor Wi-Fi Sercomm RP324-C (`sercomm,rp324c`, `ramips/mt7621`). El código se distribuye como tres parches sobre OpenWrt `v25.12.6`, commit `64900e756efa667774214f9c6b17c113222e01f7`. El árbol final del port corresponde a `c55f2b2a9bcc64fbf0f67cd92d5cca9108f46af8`. El firmware reporta `25.12.6 / r33311-981c978eff`.
+Port comunitario de OpenWrt para el Sercomm RP324-C (`sercomm,rp324c`, `ramips/mt7621`).
 
-El firmware incluye LuCI, `wpad-mbedtls` completo, `usteer` y `luci-app-usteer`. Admite 802.11k/v/r. Activa estas funciones según las necesidades de cada red inalámbrica. `usteer` arranca con los valores del paquete, incluido el intercambio IPv4 sobre la red lógica `lan`. La compilación no incorpora políticas de steering personalizadas.
+## Instalar desde el firmware de fábrica
+
+Usa estas imágenes solo en un **Sercomm RP324-C**. [Respalda la NAND OEM](docs/install.es.md#respalda-primero-la-nand-oem) antes de escribir en la flash. La instalación usa el menú de U-Boot de fábrica y se probó sin sustituir el bootloader ni guardar variables nuevas.
+
+### 1. Descarga las dos imágenes
+
+Abre [GitHub Releases](https://github.com/FeNiXsu/sercomm-rp324c-openwrt/releases) y descarga los archivos de la misma release.
+
+| Terminación del archivo | Para qué sirve |
+| --- | --- |
+| `-initramfs-kernel.bin` | Arrancar OpenWrt en RAM desde U-Boot por TFTP. |
+| `-squashfs-sysupgrade.bin` | Instalar OpenWrt en la NAND después de arrancar la initramfs. |
+| `SHA256SUMS-images.txt` | Verificar las dos imágenes descargadas por separado. |
+
+En Releases también están el ZIP del firmware, el paquete de fuentes y las sumas de ambos archivos.
+
+### 2. Conecta la consola serie
+
+Desenchufa el RP324-C antes de abrirlo o soldar. Localiza los contactos en la [foto anotada de la PCB](docs/images/pcb-uart-pins.jpg). Suelda tres pines o cables y conecta un **adaptador USB a UART de lógica de 3,3 V**, por ejemplo un CP2102.
+
+| Contacto del RP324-C | Adaptador USB UART |
+| --- | --- |
+| `GND` | `GND` |
+| `RX` | `TX` |
+| `TX` | `RX` |
+
+Deja el contacto **3 V** sin conectar. Mantén la zona de tensión de red cerrada y aislada mientras el equipo esté energizado. En PuTTY, selecciona **Serial**, elige el puerto **COM** del adaptador y configura **57600 baudios, 8 bits de datos, sin paridad, 1 bit de parada y sin control de flujo**. [Configuración serie en PuTTY](https://documentation.help/PuTTY/using-serial.html).
+
+### 3. Carga la initramfs en SDRAM
+
+1. Conecta el PC directamente al RP324-C por Ethernet. En Windows, abre [Tftpd64](https://github.com/PJO2/tftpd64), selecciona la interfaz cableada y apunta a la carpeta de la `initramfs` verificada.
+2. Enciende el RP324-C con la consola serie abierta. Selecciona la opción **1** de U-Boot para cargar por TFTP a SDRAM.
+3. Cuando U-Boot lo pida, introduce la IP del equipo, la IP del servidor TFTP y el nombre del archivo initramfs. Por ejemplo, usa `192.168.1.1` para el RP324-C y `192.168.1.2` para el PC. En ese ejemplo, asigna primero `192.168.1.2/24` a la interfaz Ethernet del PC y selecciona esa dirección en Tftpd64.
+4. Espera la transferencia y comprueba por serie que arranca OpenWrt. En este punto OpenWrt se ejecuta en RAM.
+
+### 4. Instala OpenWrt en la NAND
+
+Con la initramfs en marcha, copia la imagen **sysupgrade** a `/tmp` por Ethernet. Si OpenWrt usa su IP predeterminada `192.168.1.1`, ejecuta esto desde el PC:
+
+```sh
+scp -O openwrt-ramips-mt7621-sercomm_rp324c-squashfs-sysupgrade.bin root@192.168.1.1:/tmp/rp324c-sysupgrade.bin
+```
+
+En OpenWrt, comprueba que `board_name` sea `sercomm,rp324c`, compara la suma de la imagen con `SHA256SUMS-images.txt` y valida la imagen.
+
+```sh
+ubus call system board
+sha256sum /tmp/rp324c-sysupgrade.bin
+sysupgrade -T -n /tmp/rp324c-sysupgrade.bin
+```
+
+Si coinciden la placa y la suma y pasa la validación, instala con ajustes limpios.
+
+```sh
+sysupgrade -n /tmp/rp324c-sysupgrade.bin
+```
+
+Mantén la alimentación hasta que el equipo reinicie desde la NAND. Abre LuCI y establece una contraseña para `root`. Para las siguientes actualizaciones usa la imagen **sysupgrade** desde LuCI o por SSH. [Guía completa de instalación, respaldo y actualización](docs/install.es.md).
 
 ## Compilación
+
+El código se distribuye como tres parches sobre OpenWrt `v25.12.6`, commit `64900e756efa667774214f9c6b17c113222e01f7`. El árbol final del port corresponde a `c55f2b2a9bcc64fbf0f67cd92d5cca9108f46af8`. El firmware reporta `25.12.6 / r33311-981c978eff`.
+
+El firmware incluye LuCI, `wpad-mbedtls` completo, `usteer` y `luci-app-usteer`. Admite 802.11k/v/r. Activa estas funciones según las necesidades de cada red inalámbrica. `usteer` arranca con los valores del paquete, incluido el intercambio IPv4 sobre la red lógica `lan`. La compilación no incorpora políticas de steering personalizadas.
 
 Usa un host Linux compatible e instala los [requisitos de compilación de OpenWrt](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem). En WSL, usa su sistema de archivos Linux. Ejecuta la compilación desde el repositorio candidato e indica una ruta nueva.
 

@@ -13,4 +13,4 @@
 
 ## GitHub preparation
 
-Confirm the repository owner and name. Create a draft marked as a pre-release using tag `v25.12.6-rp324c-rc1` and the [release notes](release.md). Attach `rp324c-25.12.6-rc1.zip`, `rp324c-25.12.6-rc1-sources.tar.zst` and `SHA256SUMS.txt` to the same release. Publish after final approval. [GitHub Releases documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
+Use the draft pre-release `v25.12.6-rp324c-rc1` with the [release notes](release.md). Check that its assets include both standalone images and `SHA256SUMS-images.txt`, as well as the firmware ZIP, source bundle and `SHA256SUMS.txt`. Publish after final approval. [GitHub Releases documentation](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
